@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.4] — 2026-12-09
+
+### Changed
+
+- `@modelcontextprotocol/sdk` ^1.30.0 → ^1.32.2 (#58, #63).
+
 ### Security
 
 - `npm audit` ramené de 5 vulnérabilités (1 critical, 2 high, 2 moderate, toutes runtime) à 1 high sans montée majeure : `@modelcontextprotocol/sdk` ^1.32.1 → ^1.32.2, `ws` ^8.18.3 → ^8.23.1 (GHSA-37g9-w4hg-h9qr), et via `npm audit fix` les transitives du SDK `cross-spawn` 7.0.6 → 7.1.2 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f), `hono` 4.13.14 → 4.13.24, `@hono/node-server` 2.0.12 → 2.1.11. Reste `zod` 3.25.76 (GHSA-mrhx-c7xc-m3w5) : aucun correctif en 3.x, la correction exige zod 4.6.6, montée majeure de dépendance directe à traiter à part.
