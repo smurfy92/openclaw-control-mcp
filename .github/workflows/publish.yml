@@ -121,14 +121,36 @@ jobs:
         id: npm-publish
         run: npm publish --provenance --access public
 
+      # The registry validates the package against the public npm registry, where
+      # a fresh version can take several minutes to appear (0.8.4: not visible
+      # 6 s after publish, visible ~2-4 min later; the 3 x 30 s retries below
+      # were not enough and the registry had to be caught up by hand). Wait until
+      # `npm view` sees the exact version before touching the registry.
+      - name: Wait for the npm version to be visible
+        if: ${{ success() && steps.npm-publish.outcome == 'success' }}
+        shell: bash
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          for attempt in $(seq 1 40); do
+            if [ "$(npm view "$NAME@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
+              echo "$NAME@$VERSION visible on npm (attempt $attempt)"
+              exit 0
+            fi
+            echo "$NAME@$VERSION not yet visible on npm (attempt $attempt/40), waiting 15s" >&2
+            sleep 15
+          done
+          echo "::error::$NAME@$VERSION still not visible on npm after 10 min; catch up the MCP Registry by hand (CONTRIBUTING.md)"
+          exit 1
+
       # Only runs when npm publish succeeded: the registry verifies that the npm
       # package version exists and that its mcpName matches server.json.
       - name: Authenticate to MCP Registry (GitHub OIDC)
         if: ${{ success() && steps.npm-publish.outcome == 'success' }}
         run: '"$RUNNER_TEMP/mcp-publisher" login github-oidc'
 
-      # Retries cover the short window where the freshly published npm version
-      # is not yet visible to the registry's package validation.
+      # Retries cover any remaining lag between npm's public view and the
+      # registry's own package validation.
       - name: Publish to MCP Registry
         if: ${{ success() && steps.npm-publish.outcome == 'success' }}
         shell: bash
