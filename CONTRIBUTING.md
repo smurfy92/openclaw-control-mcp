@@ -22,7 +22,7 @@ A release is published by `.github/workflows/publish.yml`, triggered by pushing 
 3. checks that `server.json` matches `package.json`: `name` == `mcpName`, `version` and `packages[0].version` == `version`, `packages[0].identifier` == `name`;
 4. installs `mcp-publisher` (pinned version + sha256) and runs `mcp-publisher validate server.json` (read-only call to the registry);
 5. `npm publish --provenance --access public` (npm Trusted Publishing, OIDC, no token);
-6. only if step 5 succeeded: `mcp-publisher login github-oidc` then `mcp-publisher publish server.json` (MCP Registry, OIDC, no secret).
+6. only if step 5 succeeded: waits (up to 10 min) until `npm view <name>@<version>` sees the new version — the registry validates against the public npm registry, where a fresh version can take minutes to appear — then `mcp-publisher login github-oidc` and `mcp-publisher publish server.json` (MCP Registry, OIDC, no secret).
 
 Neither publish needs a repository secret. The workflow has `id-token: write`; npm trusts the `publish.yml` workflow of this repo, and the MCP Registry grants the `io.github.<repository_owner>/*` namespace to a GitHub Actions OIDC token, which covers `io.github.smurfy92/openclaw-control-mcp`.
 
