@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- `ws` ^8.23.1 → ^8.23.2 (GHSA-w7p6-25gg-jppr et GHSA-rx28-c24h-x234, high) : un gateway malveillant ou compromis pouvait faire planter le process MCP ou épuiser sa mémoire par des trames WebSocket. `hono` 4.13.24 → 4.13.26 (GHSA-fchq-xxfc-3c5m, low), transitive de `@modelcontextprotocol/sdk`, dans le seul `package-lock.json` : l'avis ne touche que les adaptateurs AWS Lambda, que ce serveur n'utilise pas.
+
 ## [0.8.4] — 2026-12-09
 
 ### Changed
