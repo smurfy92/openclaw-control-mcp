@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.6] — 2026-12-21
+
 ### Security
 
 - `ws` ^8.23.2 → ^8.23.4 (GHSA-8862-65x6-997w et GHSA-25qv-j4h4-x525, high) : un gateway malveillant ou compromis pouvait saturer le processeur ou bloquer la boucle d'événements du process MCP par des trames WebSocket. Dans le seul `package-lock.json` : `@hono/node-server` 2.1.11 → 2.1.13 (8 avis, 7 moderate et 1 low) et `hono` 4.13.26 → 4.13.27 (5 avis moderate), transitives de `@modelcontextprotocol/sdk` ; `vite` 8.3.5 → 8.3.7 (GHSA-p4f5-76q4-ffq7, critical), outil de développement via `vitest`, absent du paquet publié. `@hono/node-server` ne sert qu'en mode HTTP (`--http`), pas en stdio. Reste `zod` 3 (GHSA-mrhx-c7xc-m3w5, high) : la correction exige zod 4.
