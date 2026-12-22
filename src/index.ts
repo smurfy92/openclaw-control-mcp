@@ -10,12 +10,12 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import { zodToJsonSchema } from "zod-to-json-schema";
 import { formatAgo } from "./format.js";
 import { GatewayClient, GatewayError, redactSecrets } from "./gateway/client.js";
 import { loadEnvFiles, type EnvFileLoadResult } from "./gateway/env-file.js";
 import { MockGateway } from "./gateway/mock.js";
 import { mergeCreds, Store } from "./gateway/store.js";
+import { toolInputJsonSchema } from "./jsonSchema.js";
 import type { CallOpts, ToolClient } from "./tools/client.js";
 import { getMcpVersion } from "./version.js";
 import { buildAdminTools } from "./tools/admin.js";
@@ -268,7 +268,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: tools.map((t) => ({
     name: t.name,
     description: t.description,
-    inputSchema: zodToJsonSchema(t.inputSchema, { target: "jsonSchema7" }),
+    inputSchema: toolInputJsonSchema(t.inputSchema),
   })),
 }));
 

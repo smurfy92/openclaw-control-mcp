@@ -1,0 +1,3304 @@
+{
+  "openclaw_agent": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Message to send to the agent."
+      },
+      "agentId": {
+        "type": "string",
+        "description": "Override the default agent."
+      },
+      "sessionId": {
+        "type": "string",
+        "description": "Target a specific session; omit to use the default."
+      },
+      "idempotencyKey": {
+        "type": "string",
+        "description": "Unique key to dedupe retries. Auto-generated UUID if omitted."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "message"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_agent_identity_get": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_agent_wait": {
+    "type": "object",
+    "properties": {
+      "agentId": {
+        "type": "string"
+      },
+      "sessionId": {
+        "type": "string"
+      },
+      "timeoutMs": {
+        "type": "integer",
+        "exclusiveMinimum": 0
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_agents_create": {
+    "type": "object",
+    "properties": {
+      "agentId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Agent identifier (e.g. 'support-bot'). Defaults to a generated id if omitted."
+      },
+      "id": {
+        "type": "string",
+        "description": "Alias for agentId — pass either, not both."
+      },
+      "displayName": {
+        "type": "string",
+        "description": "Human-readable name shown in the Control panel."
+      },
+      "model": {
+        "type": "string",
+        "description": "Default model id (e.g. 'claude-sonnet-4-6')."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_agents_delete": {
+    "type": "object",
+    "properties": {
+      "agentId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Agent id, e.g. 'main'"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "agentId"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_agents_files_get": {
+    "type": "object",
+    "properties": {
+      "agentId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Full file path (e.g. 'system.md'). Pass either this or `name`."
+      },
+      "name": {
+        "type": "string",
+        "description": "File basename. Pass either this or `path`."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "agentId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_agents_files_list": {
+    "type": "object",
+    "properties": {
+      "agentId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Agent id, e.g. 'main'"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "agentId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_agents_files_set": {
+    "type": "object",
+    "properties": {
+      "agentId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Full file path (e.g. 'system.md'). Pass either this or `name`."
+      },
+      "name": {
+        "type": "string",
+        "description": "File basename. Pass either this or `path`."
+      },
+      "content": {
+        "type": "string",
+        "description": "File body. Newer field name."
+      },
+      "body": {
+        "type": "string",
+        "description": "File body. Older alias for `content`; pass either, not both."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "agentId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_agents_list": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_agents_update": {
+    "type": "object",
+    "properties": {
+      "agentId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Agent id, e.g. 'main'"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "agentId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_call": {
+    "type": "object",
+    "properties": {
+      "method": {
+        "type": "string",
+        "minLength": 1,
+        "description": "JSON-RPC method name, e.g. 'cron.list', 'session.list'. Discover the full set via openclaw_introspect."
+      },
+      "params": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Method params. MUST be a JSON object matching the gateway's expected shape (e.g. `{}` for no-arg methods). Strings, arrays, or primitives are rejected — the gateway requires an object even when there are no params."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "method"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_channels_logout": {
+    "type": "object",
+    "properties": {
+      "channel": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Channel name, e.g. 'telegram'"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "channel"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_channels_status": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_chat_abort": {
+    "type": "object",
+    "properties": {
+      "sessionKey": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Composite session key from openclaw_sessions_list."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "sessionKey"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_chat_history": {
+    "type": "object",
+    "properties": {
+      "sessionKey": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Composite session key from openclaw_sessions_list."
+      },
+      "limit": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 500
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "sessionKey"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_chat_send": {
+    "type": "object",
+    "properties": {
+      "sessionKey": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Composite session key from openclaw_sessions_list (e.g. 'agent:main:main', 'agent:main:cron:<id>')."
+      },
+      "message": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Message body."
+      },
+      "idempotencyKey": {
+        "type": "string",
+        "description": "Unique key to dedupe retries. Auto-generated UUID if omitted."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "sessionKey",
+      "message"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_commands_list": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_config_apply": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_config_get": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Dotted path applied client-side to project the response (e.g. 'channels.telegram'). Does not reduce wire traffic — the gateway always returns the full config."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_config_patch": {
+    "type": "object",
+    "properties": {
+      "raw": {
+        "type": "string",
+        "description": "Full new config as a JSON string. Use this when you've already serialized the new state. Mutually exclusive with mergePath/mergeValue."
+      },
+      "baseHash": {
+        "type": "string",
+        "description": "Hash of the config the patch is based on. Required with `raw`. Get it from openclaw_config_get."
+      },
+      "mergePath": {
+        "type": "string",
+        "description": "Convenience: dotted path to merge `mergeValue` into. The tool fetches the current config and merges client-side."
+      },
+      "mergeValue": {
+        "description": "Convenience: object/value to deep-merge at `mergePath`. Any JSON-serializable value — passthrough, no schema enforced."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_config_schema": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_config_schema_lookup": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Dotted path to look up"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_config_set": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Dotted path of the config key to set"
+      },
+      "value": {
+        "description": "New value — any JSON-serializable value (string, number, boolean, object, array, null). Passthrough: no schema enforced because the gateway config tree is open-typed."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_cron_add": {
+    "type": "object",
+    "properties": {
+      "job": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Job name shown in the Control panel"
+          },
+          "id": {
+            "type": "string",
+            "description": "Optional explicit id; gateway generates one if omitted"
+          },
+          "schedule": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "every",
+                  "cron",
+                  "exact"
+                ]
+              },
+              "expr": {
+                "type": "string",
+                "description": "5-field cron expression, e.g. '0 9 * * 5'. Required when kind='cron'."
+              },
+              "tz": {
+                "type": "string",
+                "description": "IANA timezone, e.g. 'Europe/Paris'. Used with kind='cron'."
+              },
+              "everyMs": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "description": "Interval in milliseconds. Required when kind='every'."
+              },
+              "at": {
+                "type": "string",
+                "description": "RFC3339 timestamp. Required when kind='exact'."
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": true
+          },
+          "payload": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "agentTurn",
+                  "systemEvent"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "description": "The text the agent receives at fire time. Used with kind='agentTurn'."
+              },
+              "timeoutSeconds": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "description": "Hard cap for the agent run. Default agentic monitors should use ≥120s (cold-start ~10-15s)."
+              },
+              "model": {
+                "type": "string",
+                "description": "Override the default model for this job, e.g. 'claude-sonnet-4-6'."
+              },
+              "text": {
+                "type": "string",
+                "description": "Event text (used with kind='systemEvent' and a few internal agentTurn flavors)."
+              },
+              "thinking": {
+                "type": "string"
+              },
+              "lightContext": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": true
+          },
+          "delivery": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "announce",
+                  "direct",
+                  "none"
+                ],
+                "description": "'announce' broadcasts to the configured channel; 'direct' sends as DM; 'none' keeps the result internal."
+              },
+              "channel": {
+                "type": "string",
+                "description": "Channel name, e.g. 'telegram', 'email', 'webchat'."
+              },
+              "to": {
+                "type": "string",
+                "description": "Channel-specific recipient, e.g. a Telegram chat id (-1001234567890) or an email address."
+              },
+              "accountId": {
+                "type": "string",
+                "description": "Channel account id when several are configured."
+              }
+            },
+            "additionalProperties": true
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Default true if omitted."
+          },
+          "deleteAfterRun": {
+            "type": "boolean",
+            "description": "Self-delete after one fire — useful for one-shot reminders."
+          }
+        },
+        "required": [
+          "name",
+          "schedule",
+          "payload"
+        ],
+        "additionalProperties": true
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "job"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_cron_add_daily": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "hour": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 23
+      },
+      "minute": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 59,
+        "default": 0
+      },
+      "tz": {
+        "type": "string",
+        "default": "Europe/Paris"
+      },
+      "message": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The text the agent receives at fire time. Used as the agentTurn `message` field."
+      },
+      "agentId": {
+        "type": "string",
+        "description": "Override the default agent. Defaults to gateway's default."
+      },
+      "timeoutSeconds": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 86400,
+        "default": 900,
+        "description": "Hard cap for the agent run. Default 900s (15min) — enough for cold-start + non-trivial work."
+      },
+      "model": {
+        "type": "string",
+        "description": "Override the default model, e.g. 'claude-sonnet-4-6'."
+      },
+      "channel": {
+        "type": "string",
+        "description": "Delivery channel name (e.g. 'telegram', 'email', 'discord'). Omit to keep the result internal."
+      },
+      "to": {
+        "type": "string",
+        "description": "Channel-specific recipient (Telegram chat id, email address, Discord channel id, …). Required when `channel` is set."
+      },
+      "deliveryMode": {
+        "type": "string",
+        "enum": [
+          "announce",
+          "direct",
+          "none"
+        ],
+        "description": "'announce' broadcasts to channel; 'direct' DMs; 'none' keeps result internal. Defaults to 'announce' when channel is set."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "name",
+      "hour",
+      "message"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_cron_add_every": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "intervalMinutes": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "description": "Interval in minutes. Pass either this or intervalHours."
+      },
+      "intervalHours": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "description": "Interval in hours. Pass either this or intervalMinutes."
+      },
+      "message": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The text the agent receives at fire time. Used as the agentTurn `message` field."
+      },
+      "agentId": {
+        "type": "string",
+        "description": "Override the default agent. Defaults to gateway's default."
+      },
+      "timeoutSeconds": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 86400,
+        "default": 900,
+        "description": "Hard cap for the agent run. Default 900s (15min) — enough for cold-start + non-trivial work."
+      },
+      "model": {
+        "type": "string",
+        "description": "Override the default model, e.g. 'claude-sonnet-4-6'."
+      },
+      "channel": {
+        "type": "string",
+        "description": "Delivery channel name (e.g. 'telegram', 'email', 'discord'). Omit to keep the result internal."
+      },
+      "to": {
+        "type": "string",
+        "description": "Channel-specific recipient (Telegram chat id, email address, Discord channel id, …). Required when `channel` is set."
+      },
+      "deliveryMode": {
+        "type": "string",
+        "enum": [
+          "announce",
+          "direct",
+          "none"
+        ],
+        "description": "'announce' broadcasts to channel; 'direct' DMs; 'none' keeps result internal. Defaults to 'announce' when channel is set."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "name",
+      "message"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_cron_add_once": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "at": {
+        "type": "string",
+        "minLength": 10,
+        "description": "RFC3339 timestamp, e.g. '2026-05-08T09:00:00+02:00' or '2026-05-08T07:00:00Z'."
+      },
+      "message": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The text the agent receives at fire time. Used as the agentTurn `message` field."
+      },
+      "agentId": {
+        "type": "string",
+        "description": "Override the default agent. Defaults to gateway's default."
+      },
+      "timeoutSeconds": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 86400,
+        "default": 900,
+        "description": "Hard cap for the agent run. Default 900s (15min) — enough for cold-start + non-trivial work."
+      },
+      "model": {
+        "type": "string",
+        "description": "Override the default model, e.g. 'claude-sonnet-4-6'."
+      },
+      "channel": {
+        "type": "string",
+        "description": "Delivery channel name (e.g. 'telegram', 'email', 'discord'). Omit to keep the result internal."
+      },
+      "to": {
+        "type": "string",
+        "description": "Channel-specific recipient (Telegram chat id, email address, Discord channel id, …). Required when `channel` is set."
+      },
+      "deliveryMode": {
+        "type": "string",
+        "enum": [
+          "announce",
+          "direct",
+          "none"
+        ],
+        "description": "'announce' broadcasts to channel; 'direct' DMs; 'none' keeps result internal. Defaults to 'announce' when channel is set."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "name",
+      "at",
+      "message"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_cron_add_weekly": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Job name shown in the Control panel."
+      },
+      "dayOfWeek": {
+        "type": "string",
+        "enum": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat"
+        ],
+        "description": "Day of the week (lowercase 3-letter, e.g. 'fri')."
+      },
+      "hour": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 23,
+        "description": "Local hour (0-23)."
+      },
+      "minute": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 59,
+        "default": 0,
+        "description": "Local minute (0-59). Defaults to 0."
+      },
+      "tz": {
+        "type": "string",
+        "default": "Europe/Paris",
+        "description": "IANA timezone. Defaults to Europe/Paris."
+      },
+      "message": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The text the agent receives at fire time. Used as the agentTurn `message` field."
+      },
+      "agentId": {
+        "type": "string",
+        "description": "Override the default agent. Defaults to gateway's default."
+      },
+      "timeoutSeconds": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 86400,
+        "default": 900,
+        "description": "Hard cap for the agent run. Default 900s (15min) — enough for cold-start + non-trivial work."
+      },
+      "model": {
+        "type": "string",
+        "description": "Override the default model, e.g. 'claude-sonnet-4-6'."
+      },
+      "channel": {
+        "type": "string",
+        "description": "Delivery channel name (e.g. 'telegram', 'email', 'discord'). Omit to keep the result internal."
+      },
+      "to": {
+        "type": "string",
+        "description": "Channel-specific recipient (Telegram chat id, email address, Discord channel id, …). Required when `channel` is set."
+      },
+      "deliveryMode": {
+        "type": "string",
+        "enum": [
+          "announce",
+          "direct",
+          "none"
+        ],
+        "description": "'announce' broadcasts to channel; 'direct' DMs; 'none' keeps result internal. Defaults to 'announce' when channel is set."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "name",
+      "dayOfWeek",
+      "hour",
+      "message"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_cron_list": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Free-text search filter on job name"
+      },
+      "enabled": {
+        "type": "string",
+        "enum": [
+          "all",
+          "enabled",
+          "disabled"
+        ],
+        "description": "Filter by enabled/disabled state"
+      },
+      "includeDisabled": {
+        "type": "boolean",
+        "description": "Set true to include disabled jobs (alias for enabled='all')"
+      },
+      "limit": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 500
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sortBy": {
+        "type": "string"
+      },
+      "sortDir": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_cron_remove": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Cron job id"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_cron_run": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Cron job id"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_cron_runs": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Cron job id"
+      },
+      "limit": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 500
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "compact": {
+        "type": "boolean",
+        "description": "Truncate each run's summary to 200 chars"
+      },
+      "summaryMaxChars": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 5000,
+        "description": "Override the truncation length when compact=true (default 200)"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_cron_status": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_cron_update": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Cron job id (preferred). Pass either `id` or `jobId`."
+      },
+      "jobId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Cron job id (alias). Pass either `id` or `jobId`."
+      },
+      "patch": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "schedule": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "every",
+                  "cron",
+                  "exact"
+                ]
+              },
+              "expr": {
+                "type": "string"
+              },
+              "tz": {
+                "type": "string"
+              },
+              "everyMs": {
+                "type": "integer",
+                "exclusiveMinimum": 0
+              },
+              "at": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": true
+          },
+          "payload": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "agentTurn",
+                  "systemEvent"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "timeoutSeconds": {
+                "type": "integer",
+                "exclusiveMinimum": 0
+              },
+              "model": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": true
+          },
+          "delivery": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "announce",
+                  "direct",
+                  "none"
+                ]
+              },
+              "channel": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "deleteAfterRun": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true,
+        "description": "Fields to change (any subset of writable cron fields)."
+      },
+      "job": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": true,
+        "description": "DEPRECATED — pre-0.5.1 shape. Pass `id` + `patch` instead."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_device_pair_approve": {
+    "type": "object",
+    "properties": {
+      "requestId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Pairing request id from openclaw_device_pair_list (pending entries)"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "requestId"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_device_pair_list": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_device_pair_reject": {
+    "type": "object",
+    "properties": {
+      "requestId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Pairing request id from openclaw_device_pair_list (pending entries)"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "requestId"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_device_pair_remove": {
+    "type": "object",
+    "properties": {
+      "deviceId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Device id (hex) to unpair"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "deviceId"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_device_repair": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_device_status": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_device_token_revoke": {
+    "type": "object",
+    "properties": {
+      "deviceId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Device id whose token to revoke"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "deviceId"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_device_token_rotate": {
+    "type": "object",
+    "properties": {
+      "deviceId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Device id whose token to rotate"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "deviceId"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_doctor_memory_backfillDreamDiary": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_doctor_memory_dedupeDreamDiary": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_doctor_memory_dreamDiary": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 500
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_doctor_memory_repairDreamingArtifacts": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_doctor_memory_resetDreamDiary": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_doctor_memory_resetGroundedShortTerm": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_doctor_memory_status": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_exec_approval_get": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Exec approval request id"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_exec_approval_list": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "limit": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 500
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_exec_approval_request": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_exec_approval_resolve": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Exec approval request id"
+      },
+      "decision": {
+        "type": "string",
+        "enum": [
+          "approve",
+          "reject",
+          "deny"
+        ]
+      },
+      "approved": {
+        "type": "boolean"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_exec_approval_waitDecision": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Exec approval request id"
+      },
+      "timeoutMs": {
+        "type": "integer",
+        "exclusiveMinimum": 0
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_exec_approvals_get": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_exec_approvals_node_get": {
+    "type": "object",
+    "properties": {
+      "nodeId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Node id"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_exec_approvals_node_set": {
+    "type": "object",
+    "properties": {
+      "nodeId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Node id"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_exec_approvals_set": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_gateway_identity_get": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_health": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_introspect": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_last_heartbeat": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_logs_tail": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 2000,
+        "description": "Forwarded to the gateway. Number of lines to fetch before client-side filtering."
+      },
+      "sinceMs": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "description": "Client-side filter: keep entries with `_meta.date` >= sinceMs (epoch ms)."
+      },
+      "level": {
+        "type": "string",
+        "description": "Client-side filter on `_meta.logLevelName` (case-insensitive). Common values: 'INFO', 'WARN', 'ERROR'."
+      },
+      "component": {
+        "type": "string",
+        "description": "Client-side filter: keep entries whose message text contains this substring (case-insensitive). Useful for narrowing to a subsystem (e.g. 'discord', 'cron', 'gateway/ws')."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_message_action": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Action name"
+      },
+      "messageId": {
+        "type": "string"
+      },
+      "sessionId": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_models_list": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_canvas_capability_refresh": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_describe": {
+    "type": "object",
+    "properties": {
+      "nodeId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Node id"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_event": {
+    "type": "object",
+    "properties": {
+      "event": {
+        "type": "string",
+        "minLength": 1
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "event"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_invoke": {
+    "type": "object",
+    "properties": {
+      "nodeId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "method": {
+        "type": "string",
+        "minLength": 1
+      },
+      "params": {
+        "description": "JSON-RPC params — opaque passthrough to the target node method. Shape depends on the method being invoked."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "nodeId",
+      "method"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_invoke_result": {
+    "type": "object",
+    "properties": {
+      "invocationId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "invocationId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_list": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_pair_approve": {
+    "type": "object",
+    "properties": {
+      "requestId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "requestId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_pair_list": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_pair_reject": {
+    "type": "object",
+    "properties": {
+      "requestId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "requestId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_pair_request": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_pair_verify": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_pending_ack": {
+    "type": "object",
+    "properties": {
+      "nodeId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "itemId": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_pending_drain": {
+    "type": "object",
+    "properties": {
+      "nodeId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Node id"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_pending_enqueue": {
+    "type": "object",
+    "properties": {
+      "nodeId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_pending_pull": {
+    "type": "object",
+    "properties": {
+      "nodeId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Node id"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_node_rename": {
+    "type": "object",
+    "properties": {
+      "nodeId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "newName": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_plugin_approval_list": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_plugin_approval_request": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_plugin_approval_resolve": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Plugin approval request id"
+      },
+      "decision": {
+        "type": "string",
+        "enum": [
+          "approve",
+          "reject",
+          "deny"
+        ]
+      },
+      "approved": {
+        "type": "boolean"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_plugin_approval_waitDecision": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Plugin approval request id"
+      },
+      "timeoutMs": {
+        "type": "integer",
+        "exclusiveMinimum": 0
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_secrets_reload": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_secrets_resolve": {
+    "type": "object",
+    "properties": {
+      "commandName": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Command name whose secret to resolve."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "commandName"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_secrets_set": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Secret name (e.g. 'PROXYCURL_API_KEY', 'OPENAI_API_KEY')."
+      },
+      "value": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Secret value."
+      },
+      "scope": {
+        "type": "string",
+        "description": "Dotted config path to nest under. Default 'secrets' creates config.secrets.<name>. Use e.g. 'tools.linkedin-outreach' for skill-scoped secrets."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "name",
+      "value"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_send": {
+    "type": "object",
+    "properties": {
+      "to": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Channel-specific recipient (e.g. Telegram chat id, Discord channel id, email address)."
+      },
+      "idempotencyKey": {
+        "type": "string",
+        "description": "Unique key to dedupe retries. Auto-generated UUID if omitted."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "to"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_abort": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Session id. Most session.* methods accept the `sessionId` (UUID); a few accept the composite `key` (e.g. 'agent:main:cron:<id>'). When unsure, try the UUID first; if rejected with NOT_FOUND, retry with the key from openclaw_sessions_list."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_compact": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Session id. Most session.* methods accept the `sessionId` (UUID); a few accept the composite `key` (e.g. 'agent:main:cron:<id>'). When unsure, try the UUID first; if rejected with NOT_FOUND, retry with the key from openclaw_sessions_list."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_compaction_branch": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Compaction snapshot id to branch from."
+      },
+      "sessionId": {
+        "type": "string",
+        "description": "Source session id, when the snapshot id is ambiguous."
+      },
+      "title": {
+        "type": "string",
+        "description": "Title for the new branched session."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_compaction_get": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Compaction snapshot id (NOT the session id — get this from openclaw_sessions_compaction_list)."
+      },
+      "sessionId": {
+        "type": "string",
+        "description": "Optional session id, helps disambiguate when the snapshot id is shared across sessions."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_compaction_list": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Session id. Most session.* methods accept the `sessionId` (UUID); a few accept the composite `key` (e.g. 'agent:main:cron:<id>'). When unsure, try the UUID first; if rejected with NOT_FOUND, retry with the key from openclaw_sessions_list."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_compaction_restore": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Compaction snapshot id."
+      },
+      "sessionId": {
+        "type": "string",
+        "description": "Optional session id; required when the snapshot id is ambiguous."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_create": {
+    "type": "object",
+    "properties": {
+      "agentId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Agent id (e.g. 'main'). Defaults to the gateway's default agent if omitted."
+      },
+      "title": {
+        "type": "string",
+        "description": "Human-readable title shown in the Control panel."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_delete": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Session id. Most session.* methods accept the `sessionId` (UUID); a few accept the composite `key` (e.g. 'agent:main:cron:<id>'). When unsure, try the UUID first; if rejected with NOT_FOUND, retry with the key from openclaw_sessions_list."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_list": {
+    "type": "object",
+    "properties": {
+      "agentId": {
+        "type": "string",
+        "description": "Filter by agent id (e.g. 'main') — forwarded to the gateway."
+      },
+      "limit": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 500
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "status": {
+        "type": "string",
+        "description": "Client-side filter on session.status. Observed values: 'running', 'done', 'error', 'aborted', 'timeout'. Applied after fetch — does not reduce wire traffic."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_messages_subscribe": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Session id. Most session.* methods accept the `sessionId` (UUID); a few accept the composite `key` (e.g. 'agent:main:cron:<id>'). When unsure, try the UUID first; if rejected with NOT_FOUND, retry with the key from openclaw_sessions_list."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_messages_unsubscribe": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Session id. Most session.* methods accept the `sessionId` (UUID); a few accept the composite `key` (e.g. 'agent:main:cron:<id>'). When unsure, try the UUID first; if rejected with NOT_FOUND, retry with the key from openclaw_sessions_list."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_patch": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Session id. Most session.* methods accept the `sessionId` (UUID); a few accept the composite `key` (e.g. 'agent:main:cron:<id>'). When unsure, try the UUID first; if rejected with NOT_FOUND, retry with the key from openclaw_sessions_list."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_preview": {
+    "type": "object",
+    "properties": {
+      "keys": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "description": "Full session keys (the `key` field returned by openclaw_sessions_list, NOT the sessionId UUID)"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "keys"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_reset": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Session id. Most session.* methods accept the `sessionId` (UUID); a few accept the composite `key` (e.g. 'agent:main:cron:<id>'). When unsure, try the UUID first; if rejected with NOT_FOUND, retry with the key from openclaw_sessions_list."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_send": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Session id (sessionId UUID)."
+      },
+      "text": {
+        "type": "string",
+        "description": "Message text. Preferred field name in newer gateway versions."
+      },
+      "message": {
+        "type": "string",
+        "description": "Message text. Older alias for `text`; pass either, not both."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_subscribe": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_tail": {
+    "type": "object",
+    "properties": {
+      "key": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Full session key (composite, e.g. 'agent:main:cron:<id>') from openclaw_sessions_list."
+      },
+      "durationMs": {
+        "type": "integer",
+        "minimum": 1000,
+        "maximum": 300000,
+        "default": 30000,
+        "description": "Total tail duration in ms. Default 30000 (30s). Max 300000 (5min)."
+      },
+      "intervalMs": {
+        "type": "integer",
+        "minimum": 500,
+        "maximum": 10000,
+        "default": 2000,
+        "description": "Polling interval in ms. Default 2000 (2s). Min 500 to avoid hammering the gateway. Max 10000."
+      },
+      "maxMessages": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000,
+        "description": "Stop early once this many new messages have arrived — useful to bail out on the first agent reply."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "key"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_sessions_unsubscribe": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_set_heartbeats": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "intervalMs": {
+        "type": "integer",
+        "exclusiveMinimum": 0
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_setup": {
+    "type": "object",
+    "properties": {
+      "gatewayUrl": {
+        "type": "string",
+        "minLength": 1,
+        "description": "WebSocket URL of the gateway, e.g. wss://your-gateway.example.com or ws://127.0.0.1:18789"
+      },
+      "gatewayToken": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Gateway login token (get it from your Hostinger VPS dashboard or the Control panel after login)"
+      },
+      "gatewayPassword": {
+        "type": "string",
+        "description": "Optional extra password if your gateway is configured with one"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-zA-Z0-9_-]+$",
+        "description": "Instance name (e.g. 'default', 'perso', 'work'). Defaults to 'default'. The first instance configured becomes the default automatically."
+      },
+      "makeDefault": {
+        "type": "boolean",
+        "description": "If true, also set this instance as the active default (for tools that don't pass `instance`)."
+      }
+    },
+    "required": [
+      "gatewayUrl",
+      "gatewayToken"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_setup_clear": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "description": "If set, clear only this named instance. Omit to clear all instances."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_setup_list": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_setup_select_default": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Instance name to set as default. Must already exist (use openclaw_setup first)."
+      }
+    },
+    "required": [
+      "instance"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_setup_show": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "description": "Instance name to inspect. Defaults to the active default instance."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_skills_bins": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_skills_detail": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Skill id / slug"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_skills_install": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Skill id to install"
+      },
+      "version": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_skills_search": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string"
+      },
+      "limit": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 500
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_skills_status": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_skills_update": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Skill id to update"
+      },
+      "version": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_status": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_system_event": {
+    "type": "object",
+    "properties": {
+      "event": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Event name"
+      },
+      "payload": {
+        "description": "Arbitrary JSON-serializable payload — forwarded to the gateway bus as-is. No schema enforced because consumers vary."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "event"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_system_presence": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_talk_config": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_talk_mode": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "description": "True to turn talk mode on, false to turn it off."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "enabled"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_talk_speak": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "minLength": 1
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_tools_catalog": {
+    "type": "object",
+    "properties": {
+      "agentId": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_tools_effective": {
+    "type": "object",
+    "properties": {
+      "agentId": {
+        "type": "string"
+      },
+      "sessionId": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_tts_convert": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "minLength": 1
+      },
+      "voice": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_tts_disable": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_tts_enable": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_tts_providers": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_tts_setProvider": {
+    "type": "object",
+    "properties": {
+      "provider": {
+        "type": "string",
+        "minLength": 1
+      },
+      "voice": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "provider"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_tts_status": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_update_run": {
+    "type": "object",
+    "properties": {
+      "version": {
+        "type": "string",
+        "description": "Specific version to install; omit for latest"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_usage_cost": {
+    "type": "object",
+    "properties": {
+      "agentId": {
+        "type": "string"
+      },
+      "sinceMs": {
+        "type": "integer",
+        "exclusiveMinimum": 0
+      },
+      "untilMs": {
+        "type": "integer",
+        "exclusiveMinimum": 0
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_usage_status": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_voicewake_get": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_voicewake_set": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "wakeWord": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_wake": {
+    "type": "object",
+    "properties": {
+      "agentId": {
+        "type": "string"
+      },
+      "sessionId": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_wizard_cancel": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_wizard_next": {
+    "type": "object",
+    "properties": {
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_wizard_start": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  },
+  "openclaw_wizard_status": {
+    "type": "object",
+    "properties": {
+      "sessionId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Session id whose wizard state to inspect."
+      },
+      "instance": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Optional OpenClaw instance to route this call to (e.g. 'default', 'work'). Falls back to the active default instance, or the OPENCLAW_GATEWAY_URL/TOKEN env vars when set. List configured instances with openclaw_setup_list."
+      }
+    },
+    "required": [
+      "sessionId"
+    ],
+    "additionalProperties": true,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

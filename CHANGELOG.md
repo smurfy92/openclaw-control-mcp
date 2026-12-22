@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] — 2026-12-22
+
+### Security
+
+- `zod` ^3.23.8 → ^4.6.7 (GHSA-mrhx-c7xc-m3w5, high) : la validation d'un très grand tableau pouvait épuiser la mémoire. Un seul outil était concerné, `openclaw_sessions_preview`. `npm audit` : 0 alerte.
+
+### Changed
+
+- `openclaw_config_set` sans `value` est refusé. Avant, l'appel partait au gateway sans valeur, sur un outil qui écrase la configuration. `null`, `false`, `0` et `""` restent acceptés.
+- Les entiers à partir de 2^53 sont refusés, et 16 champs annoncent le maximum accepté (2^53 − 1) dans leur schéma.
+- Le texte des erreurs de validation change (« Required » devient « Invalid input: expected string… »). Le préfixe `invalid arguments for <outil>:` ne change pas.
+- Sans effet pour les clients : `additionalProperties: true` devient `{}`, de même sens, à 117 endroits dans 110 outils, et `openclaw_call.params` annonce que ses clés sont des chaînes (`propertyNames`). Les 143 outils gardent leurs noms, champs et valeurs par défaut.
+- Les longueurs minimales et maximales des textes comptent les caractères Unicode et non plus les unités UTF-16 : un emoji compte pour 1 au lieu de 2.
+
+### Removed
+
+- Dépendance directe `zod-to-json-schema` : la conversion est intégrée à zod 4.
+
 ## [0.8.6] — 2026-12-21
 
 ### Security
