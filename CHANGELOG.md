@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] — 2026-12-22
+
+### Fixed
+
+- La création de crons échouait avec `INVALID_REQUEST` sur un gateway 2026.12.17 : `openclaw_cron_add` et ses quatre raccourcis (`_weekly`, `_daily`, `_every`, `_once`) envoyaient les champs sous `job` alors que le gateway les attend à la racine. Les arguments de `openclaw_cron_add` ne changent pas.
+- Les tâches uniques utilisent le type `at`, le seul que le gateway connaît. `exact` reste accepté en entrée et est traduit, dans `openclaw_cron_add` comme dans `openclaw_cron_update`.
+- `agentId`, dans les quatre raccourcis, est envoyé à la racine et non plus dans `payload`, où il était refusé.
+- Les quatre raccourcis sans `channel` envoient `delivery.mode: "none"`. Sans cette précision, le gateway choisit `announce`, alors que l'outil promet un résultat interne.
+
+### Removed
+
+- Mode de livraison `direct` et champ `id` de `openclaw_cron_add` : le gateway les refuse. Pour écrire à une personne, utiliser `announce` avec `channel` et `to`.
+
 ## [0.9.0] — 2026-12-22
 
 ### Security

@@ -51,9 +51,9 @@ const PAYLOAD_BASE = {
     .optional()
     .describe("Channel-specific recipient (Telegram chat id, email address, Discord channel id, …). Required when `channel` is set."),
   deliveryMode: z
-    .enum(["announce", "direct", "none"])
+    .enum(["announce", "none"])
     .optional()
-    .describe("'announce' broadcasts to channel; 'direct' DMs; 'none' keeps result internal. Defaults to 'announce' when channel is set."),
+    .describe("'announce' sends the result to `channel`/`to`; 'none' keeps it internal. Defaults to 'announce' when channel is set, 'none' otherwise."),
 };
 
 type PayloadCommon = {
@@ -63,7 +63,7 @@ type PayloadCommon = {
   model?: string;
   channel?: string;
   to?: string;
-  deliveryMode?: "announce" | "direct" | "none";
+  deliveryMode?: "announce" | "none";
 };
 
 function buildJob(
@@ -78,28 +78,27 @@ function buildJob(
     timeoutSeconds: common.timeoutSeconds,
   };
   if (common.model) payload.model = common.model;
-  if (common.agentId) payload.agentId = common.agentId;
 
   const job: Record<string, unknown> = {
     name,
     schedule,
     payload,
     enabled: true,
+    // Always explicit: without it the gateway defaults to `announce`.
+    delivery: {
+      mode: common.deliveryMode ?? (common.channel ? "announce" : "none"),
+      ...(common.channel ? { channel: common.channel } : {}),
+      ...(common.channel && common.to ? { to: common.to } : {}),
+    },
   };
-  if (common.channel) {
-    job.delivery = {
-      mode: common.deliveryMode ?? "announce",
-      channel: common.channel,
-      ...(common.to ? { to: common.to } : {}),
-    };
-  }
+  if (common.agentId) job.agentId = common.agentId;
   if (extras.deleteAfterRun) job.deleteAfterRun = true;
   return job;
 }
 
 /**
  * Quality-of-life shortcuts on top of `openclaw_cron_add`. Each template
- * synthesizes the wire-format `job` object so callers don't have to remember
+ * synthesizes the wire-format job fields so callers don't have to remember
  * the `schedule.kind` / `payload.kind` enums and the cron expression syntax.
  */
 export function buildCronTemplateTools(client: ToolClient): ToolDef[] {
@@ -130,7 +129,7 @@ export function buildCronTemplateTools(client: ToolClient): ToolDef[] {
         { kind: "cron", expr, tz: a.tz },
         a,
       );
-      return client.request("cron.add", { job }, opts);
+      return client.request("cron.add", job, opts);
     },
   };
 
@@ -155,7 +154,7 @@ export function buildCronTemplateTools(client: ToolClient): ToolDef[] {
       } & PayloadCommon;
       const expr = `${a.minute} ${a.hour} * * *`;
       const job = buildJob(a.name, { kind: "cron", expr, tz: a.tz }, a);
-      return client.request("cron.add", { job }, opts);
+      return client.request("cron.add", job, opts);
     },
   };
 
@@ -194,14 +193,14 @@ export function buildCronTemplateTools(client: ToolClient): ToolDef[] {
         throw new Error("interval must be at least 1 minute (60000ms).");
       }
       const job = buildJob(a.name, { kind: "every", everyMs }, a);
-      return client.request("cron.add", { job }, opts);
+      return client.request("cron.add", job, opts);
     },
   };
 
   const once: ToolDef = {
     name: "openclaw_cron_add_once",
     description:
-      "Create a one-shot reminder/job that fires exactly once at a given absolute timestamp, then auto-deletes. Synthesizes an `exact`-kind schedule with `deleteAfterRun: true`. Pass `at` as RFC3339 (e.g. '2026-05-08T09:00:00+02:00') and a `message`.",
+      "Create a one-shot reminder/job that fires exactly once at a given absolute timestamp, then auto-deletes. Synthesizes an `at`-kind schedule with `deleteAfterRun: true`. Pass `at` as RFC3339 (e.g. '2026-05-08T09:00:00+02:00') and a `message`.",
     inputSchema: withInstance(z.object({
       name: z.string().min(1),
       at: z
@@ -219,11 +218,11 @@ export function buildCronTemplateTools(client: ToolClient): ToolDef[] {
       }
       const job = buildJob(
         a.name,
-        { kind: "exact", at: a.at },
+        { kind: "at", at: a.at },
         a,
         { deleteAfterRun: true },
       );
-      return client.request("cron.add", { job }, opts);
+      return client.request("cron.add", job, opts);
     },
   };
 

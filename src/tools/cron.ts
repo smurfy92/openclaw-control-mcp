@@ -9,6 +9,16 @@ export type ToolDef = {
   handler: (args: unknown) => Promise<unknown>;
 };
 
+/**
+ * `exact` is the name this MCP used for one-shot schedules until 0.9.0; the
+ * gateway calls it `at` and rejects anything else. Kept as an input alias.
+ */
+function withWireSchedule(fields: Record<string, unknown>): Record<string, unknown> {
+  const schedule = fields.schedule as Record<string, unknown> | undefined;
+  if (schedule?.kind !== "exact") return fields;
+  return { ...fields, schedule: { ...schedule, kind: "at" } };
+}
+
 const enabledFilter = z.enum(["all", "enabled", "disabled"]).optional();
 
 export function buildCronTools(client: ToolClient): ToolDef[] {
@@ -98,22 +108,21 @@ export function buildCronTools(client: ToolClient): ToolDef[] {
   const cronAdd: ToolDef = {
     name: "openclaw_cron_add",
     description:
-      "Create a new OpenClaw cron job. Wraps `cron.add`. Field names match the gateway wire format (verified by the Control panel SPA + live calls), NOT the README placeholders sometimes seen in the MCP source: schedule uses `expr`/`tz` (cron) or `everyMs` (every) or `at` (exact); payload.agentTurn uses `message` and `timeoutSeconds`. Examples: `{ schedule: { kind: \"cron\", expr: \"0 13 * * 5\", tz: \"Europe/Paris\" }, payload: { kind: \"agentTurn\", message: \"...\", timeoutSeconds: 180 } }`.",
+      "Create a new OpenClaw cron job. Wraps `cron.add`. Field names match the gateway wire format (verified by the Control panel SPA + live calls), NOT the README placeholders sometimes seen in the MCP source: schedule uses `expr`/`tz` (cron) or `everyMs` (every) or `at` (one-shot, kind `at`); payload.agentTurn uses `message` and `timeoutSeconds`. Examples: `{ schedule: { kind: \"cron\", expr: \"0 13 * * 5\", tz: \"Europe/Paris\" }, payload: { kind: \"agentTurn\", message: \"...\", timeoutSeconds: 180 } }`.",
     inputSchema: withInstance(z.object({
       job: z
         .object({
           name: z.string().min(1).describe("Job name shown in the Control panel"),
-          id: z.string().optional().describe("Optional explicit id; gateway generates one if omitted"),
           schedule: z
             .object({
-              kind: z.enum(["every", "cron", "exact"]),
+              kind: z.enum(["every", "cron", "at", "exact"]),
               // kind: "cron"
               expr: z.string().optional().describe("5-field cron expression, e.g. '0 9 * * 5'. Required when kind='cron'."),
               tz: z.string().optional().describe("IANA timezone, e.g. 'Europe/Paris'. Used with kind='cron'."),
               // kind: "every"
               everyMs: z.number().int().positive().optional().describe("Interval in milliseconds. Required when kind='every'."),
-              // kind: "exact"
-              at: z.string().optional().describe("RFC3339 timestamp. Required when kind='exact'."),
+              // kind: "at" ("exact" is a legacy alias)
+              at: z.string().optional().describe("RFC3339 timestamp. Required when kind='at' ('exact' is a legacy alias)."),
             })
             .passthrough(),
           payload: z
@@ -131,7 +140,7 @@ export function buildCronTools(client: ToolClient): ToolDef[] {
             .passthrough(),
           delivery: z
             .object({
-              mode: z.enum(["announce", "direct", "none"]).optional().describe("'announce' broadcasts to the configured channel; 'direct' sends as DM; 'none' keeps the result internal."),
+              mode: z.enum(["announce", "none"]).optional().describe("'announce' sends the result to `channel`/`to`; 'none' keeps it internal. If `delivery` is omitted, the gateway may default to 'announce'."),
               channel: z.string().optional().describe("Channel name, e.g. 'telegram', 'email', 'webchat'."),
               to: z.string().optional().describe("Channel-specific recipient, e.g. a Telegram chat id (-1001234567890) or an email address."),
               accountId: z.string().optional().describe("Channel account id when several are configured."),
@@ -143,7 +152,12 @@ export function buildCronTools(client: ToolClient): ToolDef[] {
         })
         .passthrough(),
     })),
-    handler: passthroughHandler(client, "cron.add"),
+    handler: async (args) => {
+      const { rest, opts } = splitInstance(args);
+      const { job } = rest as { job: Record<string, unknown> };
+      // The gateway takes the job fields at the root of `params`, not under `job`.
+      return client.request("cron.add", withWireSchedule(job), opts);
+    },
   };
 
   const cronUpdate: ToolDef = {
@@ -159,7 +173,7 @@ export function buildCronTools(client: ToolClient): ToolDef[] {
           enabled: z.boolean().optional(),
           schedule: z
             .object({
-              kind: z.enum(["every", "cron", "exact"]),
+              kind: z.enum(["every", "cron", "at", "exact"]),
               expr: z.string().optional(),
               tz: z.string().optional(),
               everyMs: z.number().int().positive().optional(),
@@ -179,7 +193,7 @@ export function buildCronTools(client: ToolClient): ToolDef[] {
             .optional(),
           delivery: z
             .object({
-              mode: z.enum(["announce", "direct", "none"]).optional(),
+              mode: z.enum(["announce", "none"]).optional(),
               channel: z.string().optional(),
               to: z.string().optional(),
             })
@@ -218,7 +232,7 @@ export function buildCronTools(client: ToolClient): ToolDef[] {
       if (!id) {
         throw new Error("cron.update requires `id` (or legacy `job.id` / `jobId`).");
       }
-      return client.request("cron.update", { id, patch }, opts);
+      return client.request("cron.update", { id, patch: withWireSchedule(patch) }, opts);
     },
   };
 

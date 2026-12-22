@@ -253,7 +253,7 @@ Four wrappers on top of `cron.add` synthesize the wire format for the most commo
 }}
 ```
 
-All four take the standard knobs: `agentId?`, `model?`, `timeoutSeconds?` (default 900), `channel? + to?`, `deliveryMode?` (`announce` | `direct` | `none`), `instance?`.
+All four take the standard knobs: `agentId?`, `model?`, `timeoutSeconds?` (default 900), `channel? + to?`, `deliveryMode?` (`announce` | `none`, default `none` without a `channel`), `instance?`.
 
 ## Tools
 

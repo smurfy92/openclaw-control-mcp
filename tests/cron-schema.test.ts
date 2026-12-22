@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildCronTools } from "../src/tools/cron.js";
 import type { GatewayClient } from "../src/gateway/client.js";
+import { makeMockClient } from "./helpers/mock-client.js";
 
 const dummyClient = {} as GatewayClient;
 const tools = buildCronTools(dummyClient);
@@ -38,11 +39,11 @@ describe("cron.add schema (wire format)", () => {
     expect(result.success).toBe(true);
   });
 
-  it("accepts `at` for kind='exact'", () => {
+  it.each(["at", "exact"])("accepts `at` for kind='%s'", (kind) => {
     const result = cronAdd.inputSchema.safeParse({
       job: {
         name: "one-shot",
-        schedule: { kind: "exact", at: "2026-12-31T23:59:00Z" },
+        schedule: { kind, at: "2026-12-31T23:59:00Z" },
         payload: { kind: "systemEvent", text: "year-end" },
       },
     });
@@ -136,5 +137,42 @@ describe("cron.list schema", () => {
   it("rejects an unknown enabled value", () => {
     const result = cronList.inputSchema.safeParse({ enabled: "bogus" });
     expect(result.success).toBe(false);
+  });
+});
+
+describe("cron.add / cron.update wire format", () => {
+  async function send(name: string, args: unknown): Promise<unknown> {
+    const { client, calls } = makeMockClient();
+    const tool = buildCronTools(client).find((t) => t.name === name)!;
+    await tool.handler(tool.inputSchema.parse(args));
+    return calls[0]?.params;
+  }
+  const payload = { kind: "agentTurn", message: "m" };
+  const at = "2026-12-31T23:59:00Z";
+
+  it("cron.add sends the job fields at the root, unknown fields included", async () => {
+    const job = { name: "n", schedule: { kind: "cron", expr: "0 9 * * 1" }, payload, sessionTarget: "isolated" };
+    expect(await send("openclaw_cron_add", { job })).toEqual(job);
+  });
+
+  it("cron.add translates the legacy `exact` kind to `at`", async () => {
+    expect(await send("openclaw_cron_add", { job: { name: "n", schedule: { kind: "exact", at }, payload } })).toEqual({
+      name: "n",
+      schedule: { kind: "at", at },
+      payload,
+    });
+  });
+
+  it("cron.update translates the legacy `exact` kind to `at`, in both input shapes", async () => {
+    const expected = { id: "x", patch: { schedule: { kind: "at", at } } };
+    const schedule = { kind: "exact", at };
+    expect(await send("openclaw_cron_update", { id: "x", patch: { schedule } })).toEqual(expected);
+    expect(await send("openclaw_cron_update", { job: { id: "x", schedule } })).toEqual(expected);
+  });
+
+  it("rejects the `direct` delivery mode, unknown to the gateway", () => {
+    const delivery = { mode: "direct", channel: "telegram", to: "1" };
+    expect(cronAdd.inputSchema.safeParse({ job: { name: "n", schedule: { kind: "at", at }, payload, delivery } }).success).toBe(false);
+    expect(cronUpdate.inputSchema.safeParse({ id: "x", patch: { delivery } }).success).toBe(false);
   });
 });

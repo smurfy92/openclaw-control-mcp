@@ -36,6 +36,34 @@ function normalizeTool(schema: unknown): unknown {
   return normalize(rest);
 }
 
+type Node = { enum?: string[]; description?: string; properties: Record<string, Node> };
+
+/** 0.9.1: the cron tools stop advertising values the gateway always refuses. */
+function acceptCronFixes(expected: Record<string, unknown>): void {
+  const props = (tool: string) => (expected[tool] as Node).properties;
+  const kinds = ["every", "cron", "at", "exact"];
+  const modes = ["announce", "none"];
+
+  const job = props("openclaw_cron_add").job!.properties;
+  delete job.id;
+  job.schedule!.properties.kind!.enum = kinds;
+  job.schedule!.properties.at!.description = "RFC3339 timestamp. Required when kind='at' ('exact' is a legacy alias).";
+  job.delivery!.properties.mode!.enum = modes;
+  job.delivery!.properties.mode!.description =
+    "'announce' sends the result to `channel`/`to`; 'none' keeps it internal. If `delivery` is omitted, the gateway may default to 'announce'.";
+
+  const patch = props("openclaw_cron_update").patch!.properties;
+  patch.schedule!.properties.kind!.enum = kinds;
+  patch.delivery!.properties.mode!.enum = modes;
+
+  for (const name of ["weekly", "daily", "every", "once"]) {
+    const mode = props(`openclaw_cron_add_${name}`).deliveryMode!;
+    mode.enum = modes;
+    mode.description =
+      "'announce' sends the result to `channel`/`to`; 'none' keeps it internal. Defaults to 'announce' when channel is set, 'none' otherwise.";
+  }
+}
+
 describe("tool schemas", () => {
   const actual = Object.fromEntries(
     buildAllTools().map((t) => [t.name, JSON.parse(JSON.stringify(toolInputJsonSchema(t.inputSchema))) as unknown]),
@@ -50,6 +78,7 @@ describe("tool schemas", () => {
     const expected = Object.fromEntries(Object.entries(reference).map(([n, s]) => [n, normalizeTool(s)]));
     // Accepted on purpose: `value` is now required, a config write without a value is refused.
     (expected.openclaw_config_set as { required: string[] }).required = ["path", "value"];
+    acceptCronFixes(expected);
     expect(Object.fromEntries(Object.entries(actual).map(([n, s]) => [n, normalizeTool(s)]))).toEqual(expected);
   });
 });
