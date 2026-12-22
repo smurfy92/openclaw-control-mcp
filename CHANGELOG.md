@@ -16,9 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `openclaw_config_set` sans `value` est refusé. Avant, l'appel partait au gateway sans valeur, sur un outil qui écrase la configuration. `null`, `false`, `0` et `""` restent acceptés.
-- Les entiers au-delà de 2^53 sont refusés, et 16 champs annoncent ce maximum dans leur schéma.
+- Les entiers à partir de 2^53 sont refusés, et 16 champs annoncent le maximum accepté (2^53 − 1) dans leur schéma.
 - Le texte des erreurs de validation change (« Required » devient « Invalid input: expected string… »). Le préfixe `invalid arguments for <outil>:` ne change pas.
-- Dans les schémas de 117 outils, `additionalProperties: true` devient `{}`, de même sens. Les 143 outils gardent leurs noms, champs et valeurs par défaut.
+- Sans effet pour les clients : `additionalProperties: true` devient `{}`, de même sens, à 117 endroits dans 110 outils, et `openclaw_call.params` annonce que ses clés sont des chaînes (`propertyNames`). Les 143 outils gardent leurs noms, champs et valeurs par défaut.
+- Les longueurs minimales et maximales des textes comptent les caractères Unicode et non plus les unités UTF-16 : un emoji compte pour 1 au lieu de 2.
 
 ### Removed
 
