@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { z } from "zod";
-import type { ZodTypeAny } from "zod";
+import type { z, ZodTypeAny } from "zod";
 import { Store } from "../src/gateway/store.js";
 import { buildAgentsTools } from "../src/tools/agents.js";
 import { buildCronTools } from "../src/tools/cron.js";
@@ -60,8 +59,7 @@ describe("architectural — all tools registered", () => {
       // We try a schema with required fields stubbed loosely. If even the
       // structural `instance: "x"` parse fails for non-instance reasons, we
       // skip — the goal is to verify `instance` is a known optional field.
-      // We use `_def.shape()` indirection via parsing a wide attempt.
-      const probe = (schema as z.ZodObject<z.ZodRawShape>)?._def?.shape?.();
+      const probe = (schema as z.ZodObject).shape;
       if (!probe || typeof probe !== "object") {
         offenders.push(`${t.name} (not a ZodObject root, can't introspect)`);
         continue;
