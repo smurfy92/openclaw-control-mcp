@@ -599,8 +599,13 @@ export class MockGateway {
 
   // cron
   private handleCronAdd(params: Record<string, unknown>): unknown {
-    const job = (params.job ?? {}) as Record<string, unknown>;
-    const id = (job.id as string | undefined) ?? randomUUID();
+    // Same refusals as the real gateway: job fields go at the root, and a
+    // one-shot schedule is `at`.
+    if ("job" in params) throw new Error("mock cron.add: unexpected property 'job'");
+    const kind = (params.schedule as { kind?: unknown } | undefined)?.kind;
+    if (kind === "exact") throw new Error("mock cron.add: unknown schedule.kind 'exact'");
+    const job = params;
+    const id = randomUUID();
     const persisted = {
       ...job,
       id,

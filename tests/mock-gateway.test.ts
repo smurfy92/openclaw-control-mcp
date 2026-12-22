@@ -23,17 +23,21 @@ describe("MockGateway — in-memory dry-run", () => {
     const g = new MockGateway();
     const before = (g.request("cron.list", {}) as { jobs: unknown[] }).jobs.length;
     const added = g.request("cron.add", {
-      job: {
-        name: "test-job",
-        schedule: { kind: "cron", expr: "0 0 * * *", tz: "UTC" },
-        payload: { kind: "agentTurn", message: "x", timeoutSeconds: 60 },
-      },
+      name: "test-job",
+      schedule: { kind: "cron", expr: "0 0 * * *", tz: "UTC" },
+      payload: { kind: "agentTurn", message: "x", timeoutSeconds: 60 },
     }) as { ok: boolean; job: { id: string; name: string } };
     expect(added.ok).toBe(true);
     expect(added.job.id).toBeTruthy();
     const after = g.request("cron.list", {}) as { jobs: Array<{ name: string }> };
     expect(after.jobs.length).toBe(before + 1);
     expect(after.jobs.find((j) => j.name === "test-job")).toBeTruthy();
+  });
+
+  it("cron.add refuses what the real gateway refuses", () => {
+    const g = new MockGateway();
+    expect(() => g.request("cron.add", { job: { name: "x" } })).toThrow(/unexpected property 'job'/);
+    expect(() => g.request("cron.add", { name: "x", schedule: { kind: "exact", at: "2026-12-31T00:00:00Z" } })).toThrow(/'exact'/);
   });
 
   it("cron.update merges patch into the named job", () => {
