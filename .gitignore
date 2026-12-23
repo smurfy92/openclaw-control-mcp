@@ -10,3 +10,5 @@ dist
 .codegraph/
 STATE.md
 docs/runbooks/
+# Documentation oh-my-mermaid generee en local
+.omm/
